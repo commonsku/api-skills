@@ -32,7 +32,7 @@ Send it to `POST /products`. A copy returns `201` with `product`. Save its `prod
 
 ### Create a product
 
-Send `POST /products` without `target_type`. The create body has many required fields, listed in `references/fields.md`. Create returns `200`, not `201`. The response has `products` and `product`, the first one.
+Send `POST /products` without `target_type`. Required fields are in `references/fields.md`. Create returns `200`, not `201`. The response has `products` and `product`, the first one.
 
 ### Update a product
 
@@ -49,12 +49,11 @@ Send `PUT /products/{id}` with only the fields to change. Every field is optiona
 - `GET /product/search` returns `204` with no body when nothing matches.
 - `PUT /products/{id}` returns `403` for a Sage-sourced product, or a product your company or supplier does not own. The spec's description of `PUT /products/{id}` gives the ownership rules.
 - For the format of `product_tags`, see the `commonsku-api-tags` skill.
-- Not fully documented: what `copied_from` should hold when you create a new product rather than copy one.
 - A product's sizes, colours, imprints, custom fields and costs have their own skills: `commonsku-api-product-sizes`, `commonsku-api-product-colors`, `commonsku-api-product-imprints`, `commonsku-api-product-custom-fields` and `commonsku-api-product-costs`. User IDs in `sales_rep_id` and `liked_by` come from the `commonsku-api-users` skill.
 
 ## Known issues
 
-None known.
+- **Create fails without `pricing` (confirmed 2026-12-01).** A create with `pricing` missing or `null` returns `500` with an empty body and creates nothing. Send `"pricing": {}`.
 
 ## What the API cannot do
 

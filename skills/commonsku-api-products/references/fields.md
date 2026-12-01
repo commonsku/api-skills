@@ -66,16 +66,39 @@ The body takes one of three shapes.
 | `product_price_description` | string | Required |
 | `product_price_imprint_id` | string, up to 100 | Required |
 | `product_price_display` | string, up to 100 | Required |
-| `copied_from` | string | Required. The `product_id` of the source product |
-| `lead_time_id` | string (UUID) | Required |
+| `copied_from` | string | Required. The `product_id` of the source product. Send `""` when you create a new product rather than copy one |
+| `lead_time_id` | string (UUID) | Required. Send a real lead time UUID, not `""` or `null`. Copy one from an existing product's `lead_time_id` |
 | `imprint_description` | string | |
 | `imprint_area` | string | |
-| `pricing` | object | Map of `division_id` to pricing data. Not fully documented |
+| `pricing` | object | Map of `division_id` to pricing data. Not fully documented. Send `{}` if you have no pricing. See Known issues in `SKILL.md` |
 | `colors` | array of strings | Colour names |
 | `sizes` | array of strings | Size names |
 | `imprints` | array of UUIDs | Imprint IDs |
 
-Not documented: which of the required fields can be sent empty.
+Not documented: which other required fields can be sent empty.
+
+A minimal create body. Replace each `<...>` value with your own. Send `division_id` only if you are a supplier caller.
+
+```json
+{
+  "supplier_id": "<supplier-uuid>",
+  "division_id": "<division-uuid>",
+  "product_supplier_code": "EXAMPLE-TAG",
+  "product_name": "Example Woven Tag",
+  "product_description": "Example woven tag, 140 mm by 40 mm",
+  "product_additional_information": "",
+  "product_packaging": "Individually bagged",
+  "product_men": false,
+  "product_women": false,
+  "product_unisex": false,
+  "product_price_description": "",
+  "product_price_imprint_id": "",
+  "product_price_display": "",
+  "copied_from": "",
+  "lead_time_id": "<lead-time-uuid-from-an-existing-product>",
+  "pricing": {}
+}
+```
 
 ### Copy a global product
 
